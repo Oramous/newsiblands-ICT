@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Resource Finder | New Sibs Maths</title>
+
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="data.js"></script>
+
+<style>
+
+:root{
+    --navy:#003B5C;
+    --blue:#0077B6;
+    --green:#5CB85C;
+    --purple:#7B5CB8;
+    --light:#F5F7FA;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+    background:var(--light);
+}
+
+.sidebar{
+    width:260px;
+    background:#003B5C;
+    color:white;
+    position:fixed;
+    height:100%;
+    overflow-y:auto;
+    padding:20px;
+}
+
+.logo{
+    text-align:center;
+}
+
+.logo img{
+    width:120px;
+    margin-bottom:10px;
+}
+
+.sidebar h2{
+    text-align:center;
+}
+
+.sidebar p{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar a{
+    color:white;
+    text-decoration:none;
+    display:block;
+    padding:12px;
+    border-radius:8px;
+}
+
+.sidebar a:hover{
+    background:rgba(255,255,255,0.15);
+}
+
+.main{
+    margin-left:260px;
+    padding:30px;
+}
+
+.header{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.search-box{
+    width:100%;
+    padding:15px;
+    margin-top:20px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    font-size:16px;
+}
+
+.section{
+    margin-top:25px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 2px 6px rgba(0,0,0,.08);
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:#003B5C;
+    margin-bottom:10px;
+}
+
+.resource-link{
+    display:inline-block;
+    margin-top:10px;
+    color:#0077B6;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.resource-link:hover{
+    text-decoration:underline;
+}
+
+.website-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.website-card{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 2px 6px rgba(0,0,0,.08);
+}
+
+.website-card a{
+    color:#003B5C;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.website-card p{
+    margin-top:8px;
+    color:#666;
+}
+
+@media(max-width:1000px){
+
+.sidebar{
+    width:100%;
+    position:relative;
+    height:auto;
+}
+
+.main{
+    margin-left:0;
+}
+
+}
+
+select{
+
+    padding:10px 14px;
+    font-size:16px;
+    border-radius:8px;
+    border:2px solid #ddd;
+    margin-top:10px;
+    min-width:170px;
+
+}
+
+button{
+
+    padding:8px 12px;
+    border-radius:8px;
+    border:none;
+    background:#0077B6;
+    color:white;
+    margin:3px;
+    cursor:pointer;
+
+}
+
+button:hover{
+
+    background:#003B5C;
+
+}    
+    
+</style>
+
+</head>
+
+<body>
+
+<div id="sidebar-container"></div>
+    
+<div class="main">
+
+<div class="header">
+
+<h1>🔍 Resource Finder</h1>
+
+<p>
+Search curriculum targets, White Rose resources, vocabulary, activities and teaching ideas.
+</p>
+
+<input
+type="text"
+id="searchBox"
+class="search-box"
+placeholder="Search comparison, counting, fractions, measuring, shape..."
+oninput="performSearch()">
+
+<div style="margin-top:15px;">
+
+<button onclick="quickSearch('counting')">Counting</button>
+<button onclick="quickSearch('comparison')">Comparison</button>
+<button onclick="quickSearch('subitising')">Subitising</button>
+<button onclick="quickSearch('shape')">Shape</button>
+<button onclick="quickSearch('measure')">Measure</button>
+<button onclick="quickSearch('fractions')">Fractions</button>
+<button onclick="quickSearch('money')">Money</button>
+<button onclick="quickSearch('time')">Time</button>
+
+</div>
+
+<div style="margin-top:15px;">
+
+<select id="yearFilter" onchange="performSearch()">
+
+<option value="">All Years</option>
+<option>Nursery</option>
+<option>Reception</option>
+<option>Year 1</option>
+<option>Year 2</option>
+<option>Year 3</option>
+
+</select>
+
+</div>
+
+<select id="strandFilter" onchange="performSearch()">
+
+<option value="">All Strands</option>
+
+</select>
+    
+</div>
+
+<div class="section">
+
+<div id="searchResults"></div>
+
+</div>
+
+<div class="section">
+
+<h2>⭐ Recommended Maths Websites</h2>
+
+<div class="website-grid">
+
+<div class="website-card">
+<a href="https://www.ncetm.org.uk/in-the-classroom/" target="_blank">
+NCETM
+</a>
+<p>Teaching for Mastery and classroom resources.</p>
+</div>
+
+<div class="website-card">
+<a href="https://nrich.maths.org/early-years-foundation-stage-activities" target="_blank">
+NRICH EYFS
+</a>
+<p>Problem solving, investigations and challenges.</p>
+</div>
+
+<div class="website-card">
+<a href="https://talkingmathwithkids.com/wodb/" target="_blank">
+Which One Doesn't Belong?
+</a>
+<p>Reasoning and mathematical discussion prompts.</p>
+</div>
+
+<div class="website-card">
+<a href="https://www.bbc.co.uk/cbeebies/shows/numberblocks" target="_blank">
+Numberblocks
+</a>
+<p>Videos and maths stories.</p>
+</div>
+
+<div class="website-card">
+<a href="https://mathsbot.com/manipulatives" target="_blank">
+MathsBot Manipulatives
+</a>
+<p>Online maths manipulatives.</p>
+</div>
+
+<div class="website-card">
+<a href="https://www.topmarks.co.uk/maths-games" target="_blank">
+Topmarks Maths
+</a>
+<p>Interactive maths games and practice.</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let curriculumData = [];
+
+async function initialise(){
+
+    curriculumData =
+        await loadCurriculum();
+
+    populateStrands();
+
+}
+
+function quickSearch(term){
+
+    document.getElementById(
+        "searchBox"
+    ).value = term;
+
+    performSearch();
+
+}
+
+function populateStrands(){
+
+    const dropdown =
+        document.getElementById(
+            "strandFilter"
+        );
+
+    const strands =
+        [...new Set(
+            curriculumData
+                .map(r => r.Strand)
+                .filter(Boolean)
+        )]
+        .sort();
+
+    strands.forEach(strand => {
+
+        const option =
+            document.createElement("option");
+
+        option.value = strand;
+        option.textContent = strand;
+
+        dropdown.appendChild(option);
+
+    });
+
+}
+  
+function performSearch(){
+
+    const query =
+        document.getElementById(
+            "searchBox"
+        )
+        .value
+        .toLowerCase()
+        .trim();
+
+const yearFilter =
+    document.getElementById(
+        "yearFilter"
+    ).value;
+
+const strandFilter =
+    document.getElementById(
+        "strandFilter"
+    ).value;
+    
+    const output =
+        document.getElementById(
+            "searchResults"
+        );
+
+if(
+    query.length < 2 &&
+    !yearFilter &&
+    !strandFilter
+){
+
+    output.innerHTML = "";
+
+    return;
+}
+
+    const matches =
+
+        curriculumData.filter(row=>{
+
+            const text = [
+
+                row.Target,
+                row.Strand,
+                row.Breakdown,
+                row.Activities,
+                row.Vocab,
+                row["WR Block"],
+                row["WR Step"],
+                row["WR Link"]
+
+            ]
+            .join(" ")
+            .toLowerCase();
+
+const matchesSearch =
+    text.includes(query);
+
+const matchesYear =
+    !yearFilter ||
+    (row["WR Year"] || "") === yearFilter;
+
+const matchesStrand =
+    !strandFilter ||
+    row.Strand === strandFilter;
+
+return (
+    matchesSearch &&
+    matchesYear &&
+    matchesStrand
+);
+
+        })
+
+        .slice(0,30);
+
+    let html = "";
+
+html += `
+
+<div class="card">
+
+<details>
+
+<summary style="
+font-size:24px;
+font-weight:bold;
+cursor:pointer;
+color:#003B5C;
+">
+
+📚 Curriculum Matches (${matches.length})
+
+</summary>
+
+`;
+    
+matches.forEach(row=>{
+
+        html += `
+
+        <div class="card">
+
+        <h3>${row.Target}</h3>
+
+        <p>
+        <strong>Strand:</strong>
+        ${row.Strand || ""}
+        </p>
+
+        ${
+        row['WR Block']
+        ?
+        `
+        <p>
+        <strong>White Rose:</strong>
+        ${row['WR Block']}
+        </p>
+        `
+        :
+        ''
+        }
+
+        ${
+        row['WR Step']
+        ?
+        `
+        <p>
+        <strong>Suggested Sections:</strong>
+        ${row['WR Step']}
+        </p>
+        `
+        :
+        ''
+        }
+
+        ${
+        row['WR Link']
+        ?
+        `
+        <a
+        class="resource-link"
+        href="${row['WR Link']}"
+        target="_blank">
+
+        📖 Open White Rose Resource
+
+        </a>
+        `
+        :
+        ''
+        }
+
+        <br>
+
+        <a
+        class="resource-link"
+        href="view.html?target=${encodeURIComponent(row.Target)}">
+
+        📚 View Curriculum Statement
+
+        </a>
+
+        <br>
+
+        <a
+        class="resource-link"
+        href="teachingassistant.html?target=${encodeURIComponent(row.Target)}">
+
+        🤖 Ask KARL About This
+
+        </a>
+
+        </div>
+
+        `;
+
+    });
+
+html += `
+</details>
+</div>
+`;
+    
+const whiteRoseMap = {};
+
+matches.forEach(row => {
+
+const block =
+(row['WR Block'] || '').trim();
+
+if(!block) return;
+
+if(!whiteRoseMap[block]){
+
+whiteRoseMap[block] = {
+
+    resources: []
+
+};
+
+}
+
+(row['WR Step'] || '')
+.split('|')
+.map(x => x.trim())
+.filter(Boolean)
+.forEach(step => {
+
+    whiteRoseMap[block].resources.push({
+
+        step: step,
+        link: row['WR Link'] || ''
+
+    });
+
+});
+
+});
+
+if(
+Object.keys(
+whiteRoseMap
+).length
+){
+
+const whiteRoseCount =
+Object.values(whiteRoseMap)
+.reduce(
+    (total, block) =>
+        total + block.resources.length,
+    0
+);
+
+html += `
+
+<div class="card">
+
+<details open>
+
+<summary style="
+font-size:24px;
+font-weight:bold;
+cursor:pointer;
+color:#003B5C;
+">
+
+📖 White Rose Resources
+(${whiteRoseCount})
+
+</summary>
+
+`;
+
+Object.entries(
+whiteRoseMap
+).forEach(([block,data]) => {
+
+html += `
+
+<div style="
+margin-top:15px;
+padding:15px;
+background:#f7f9fc;
+border-radius:10px;
+">
+
+<strong>${block}</strong>
+
+<br><br>
+
+${data.resources.map(resource => `
+
+<a
+class="resource-link"
+href="${resource.link}"
+target="_blank">
+
+${resource.step}
+
+</a><br>
+
+`).join('')}
+
+<br><br>
+
+</div>
+
+`;
+
+});
+
+html += `
+</details>
+</div>
+`;
+
+
+}
+
+const opportunities = new Set();
+
+matches.forEach(row => {
+
+(row['Natural Opportunities'] || '')
+.split('|')
+.map(x => x.trim())
+.filter(Boolean)
+.forEach(x => opportunities.add(x));
+
+});
+
+if(opportunities.size){
+
+html += `
+
+<div class="card">
+
+<details>
+
+<summary style="
+font-size:24px;
+font-weight:bold;
+cursor:pointer;
+color:#003B5C;
+">
+
+🌍 New Siblands Activities & Contexts
+(${opportunities.size})
+
+</summary>
+
+<ul>
+
+${[...opportunities]
+.map(x=>`<li>${x}</li>`)
+.join('')}
+
+</ul>
+
+</details>
+
+</div>
+
+`;
+
+}
+    
+    html += `
+
+<div class="card">
+
+<h3>🟣 Twinkl</h3>
+
+<a
+class="resource-link"
+href="https://www.twinkl.co.uk/search?c=244&ca=24&q=${encodeURIComponent(query)}"
+target="_blank">
+
+Search Twinkl for "${query}"
+
+</a>
+
+</div>
+
+<div class="card">
+
+<h3>🔴 YouTube Resources</h3>
+
+<a
+class="resource-link"
+href="https://www.youtube.com/results?search_query=${encodeURIComponent('Numberblocks ' + query)}"
+target="_blank">
+
+Numberblocks: ${query}
+
+</a>
+
+<br>
+
+<a
+class="resource-link"
+href="https://www.youtube.com/results?search_query=${encodeURIComponent('BBC Super Movers ' + query)}"
+target="_blank">
+
+BBC Super Movers: ${query}
+
+</a>
+
+<br>
+
+<a
+class="resource-link"
+href="https://www.youtube.com/results?search_query=${encodeURIComponent(query + ' maths')}"
+target="_blank">
+
+General Maths Videos
+
+</a>
+
+</div>
+
+<div class="card">
+
+<h3>🤖 Ask KARL</h3>
+
+<p>
+
+Need activities, assessment ideas,
+lesson plans or next steps?
+
+</p>
+
+<br>
+
+<a
+class="resource-link"
+href="teachingassistant.html">
+
+Open KARL Teaching Assistant
+
+</a>
+
+</div>
+
+`;
+
+    output.innerHTML = html;
+
+}
+
+initialise();
+
+</script>
+
+<script src="sidebar.js"></script>
+    
+</body>
+</html>

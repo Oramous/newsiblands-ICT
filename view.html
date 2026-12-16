@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Curriculum Strand | New Sibs Maths</title>
+
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    
+<link rel="icon" type="image/png" href="favicon.png">
+    
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="data.js"></script>
+
+<style>
+
+:root{
+--navy:#003B5C;
+--blue:#0077B6;
+--green:#5CB85C;
+--purple:#7B5CB8;
+--light:#F5F7FA;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, Arial, sans-serif;
+}
+    
+body{
+margin:0;
+padding:0;
+background:var(--light);
+}
+
+h1{
+color:var(--navy);
+}
+
+.back{
+display:inline-block;
+padding:10px 15px;
+background:var(--navy);
+color:white;
+text-decoration:none;
+border-radius:8px;
+margin-bottom:20px;
+}
+
+.level{
+margin-bottom:30px;
+}
+
+.level-title{
+background:var(--navy);
+color:white;
+padding:15px;
+border-radius:10px;
+font-size:22px;
+margin-bottom:10px;
+}
+
+details{
+background:white;
+border-radius:10px;
+margin-bottom:15px;
+box-shadow:0 2px 6px rgba(0,0,0,.08);
+}
+
+summary{
+padding:15px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.content{
+padding:20px;
+}
+
+.assessment-table td div{
+    margin-bottom:8px;
+}
+    
+.section-title{
+margin-top:15px;
+color:var(--navy);
+}
+
+.tag{
+display:inline-block;
+padding:6px 12px;
+background:#e6f2fb;
+margin:3px;
+border-radius:20px;
+}
+
+.pathway{
+display:inline-block;
+padding:6px 14px;
+border-radius:20px;
+color:white;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+.belonging{
+background:var(--green);
+}
+
+.hero-card{
+    background:#f7f7f7;
+    border-radius:10px;
+    padding:15px;
+    margin-bottom:20px;
+}
+
+.hero-card h4{
+    margin-bottom:10px;
+    color:#003B5C;
+}
+    
+.achievement{
+background:var(--blue);
+}
+
+.celebration{
+background:var(--purple);
+}
+
+.jump{
+
+display:inline-block;
+margin-right:10px;
+padding:10px 15px;
+background:#003B5C;
+color:white;
+text-decoration:none;
+border-radius:10px;
+margin-bottom:20px;
+
+}
+
+.white-rose-btn{
+
+display:inline-block;
+padding:12px 18px;
+background:#0077B6;
+color:white;
+text-decoration:none;
+border-radius:10px;
+margin-top:10px;
+
+}
+
+.search-box{
+
+width:100%;
+padding:12px;
+margin-bottom:20px;
+border-radius:10px;
+border:2px solid #ddd;
+
+}
+
+.intro-box{
+
+background:white;
+padding:25px;
+border-radius:15px;
+margin-bottom:25px;
+
+box-shadow:0 2px 8px rgba(0,0,0,.08);
+
+}
+
+.intro-box h2{
+
+color:#003B5C;
+margin-top:20px;
+margin-bottom:10px;
+
+}
+
+.intro-box ul{
+
+padding-left:20px;
+
+}
+
+.intro-box li{
+
+margin-bottom:8px;
+
+}
+
+.section-badge{
+
+display:inline-block;
+
+padding:6px 14px;
+
+border-radius:20px;
+
+font-weight:bold;
+
+margin-top:15px;
+margin-bottom:10px;
+
+color:white;
+
+}
+
+.breakdown-badge{
+background:#003B5C;
+}
+
+.emerging-badge{
+background:#5CB85C;
+}
+
+.developing-badge{
+background:#F0AD4E;
+}
+
+.secure-badge{
+background:#0077B6;
+}
+
+.activities-badge{
+background:#6F42C1;
+}
+
+.vocab-badge{
+background:#17A2B8;
+}
+
+.resources-badge{
+background:#6C757D;
+}
+
+.whiterose-badge{
+background:#E83E8C;
+}
+
+.misconceptions-badge{
+background:#DC3545;
+}
+
+.ehcp-badge{
+background:#20C997;
+}
+
+.nextsteps-badge{
+background:#8C564B;
+}
+
+.sidebar{
+    width:260px;
+    background:#003B5C;
+    color:white;
+    position:fixed;
+    height:100%;
+    overflow-y:auto;
+    padding:20px;
+}
+
+.logo{
+    text-align:center;
+}
+
+.logo img{
+    width:120px;
+    margin-bottom:10px;
+}
+
+.sidebar h2{
+    text-align:center;
+}
+
+.sidebar p{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar a{
+    color:white;
+    text-decoration:none;
+    display:block;
+    padding:12px;
+    border-radius:8px;
+}
+
+.sidebar a:hover{
+    background:rgba(255,255,255,0.15);
+}
+
+.main{
+margin-left:260px;
+padding:30px;
+width:calc(100% - 260px);
+}
+
+.foundation-banner{
+
+background:#5CB85C;
+color:white;
+
+padding:15px;
+
+border-radius:10px;
+
+font-size:22px;
+font-weight:bold;
+
+margin-top:20px;
+margin-bottom:20px;
+
+}
+
+.achievement-banner{
+
+background:#0077B6;
+color:white;
+
+padding:15px;
+
+border-radius:10px;
+
+font-size:22px;
+font-weight:bold;
+
+margin-top:20px;
+margin-bottom:20px;
+
+}  
+
+.celebration-banner{
+
+background:#7B5CB8;
+color:white;
+
+padding:15px;
+
+border-radius:10px;
+
+font-size:22px;
+font-weight:bold;
+
+margin-top:20px;
+margin-bottom:20px;
+
+}
+
+.assessment-level{
+    margin-left:20px;
+}
+
+.content p{
+    margin-bottom:12px;
+    line-height:1.6;
+}
+
+.content ul{
+    margin-bottom:16px;
+}
+
+.content strong{
+    margin-bottom:0;
+}
+
+.assessment-level{
+    margin-left:25px;
+    margin-bottom:15px;
+}
+
+.target-box{
+    margin-top:10px;
+}
+
+.target-box details{
+    margin-top:12px;
+}
+
+.content ul,
+.target-box ul{
+    margin-left:22px;
+    padding-left:0;
+}
+
+.section-content{
+    margin-left:22px;
+    margin-top:4px;
+}    
+
+.assessment-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+    margin-bottom:20px;
+}
+
+.assessment-table th{
+    background:#003B5C;
+    color:white;
+    padding:10px;
+    text-align:left;
+}
+
+.assessment-table td{
+    border:1px solid #ddd;
+    padding:12px;
+    vertical-align:top;
+    width:33.3%;
+    background:white;
+}
+
+.guidance-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:15px;
+    margin-top:15px;
+    margin-bottom:15px;
+}
+
+.guidance-card{
+    background:#f7f7f7;
+    border-radius:10px;
+    padding:15px;
+}
+
+.guidance-card h4{
+    margin-bottom:10px;
+    color:#003B5C;
+}
+
+.taught-in-badge{
+    display:inline-block;
+    background:#e6f2fb;
+    color:#003B5C;
+    padding:6px 12px;
+    border-radius:20px;
+    margin:4px;
+    font-weight:bold;
+}
+
+.resource-finder-link{
+    display:inline-block;
+    margin-top:10px;
+    padding:8px 12px;
+    background:#003B5C;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+}
+    
+</style>
+
+</head>
+
+<body>
+
+<div id="sidebar-container"></div>
+
+<div class="main">
+
+<a href="index.html" class="back">
+← Back to Homepage
+</a>
+
+<h1 id="strandTitle"></h1>
+
+<div id="strandIntro"></div>
+
+<div id="levelNav"></div>
+
+<input
+type="text"
+id="targetSearch"
+placeholder="Search this strand..."
+class="search-box"
+onkeyup="searchTargets()">
+  
+<div id="curriculum"></div>
+
+<script>
+
+const focusNames = {
+
+    "Size" : "Length & Height",
+
+    "Weight" : "Weight & Mass",
+
+    "Capacity" : "Capacity",
+
+    "Time" : "Time",
+
+    "Money" : "Money"
+
+};
+    
+async function buildPage(){
+
+const params =
+new URLSearchParams(window.location.search);
+
+const strand =
+params.get('strand');
+
+const cycle =
+params.get('cycle');
+
+const term =
+params.get('term');
+  
+const pathway =
+params.get('pathway');
+  
+const focus =
+params.get('focus');
+    
+if(strand && focus){
+
+document.getElementById('strandTitle').innerText =
+strand + ' - ' +
+
+(
+focusNames[focus]
+||
+focus
+);
+
+}
+else if(strand && pathway){
+
+document.getElementById('strandTitle').innerText =
+strand + ' (' + pathway + ')';
+
+}
+else if(strand){
+
+document.getElementById('strandTitle').innerText =
+strand + ' Strand';
+
+}
+else if(pathway){
+
+document.getElementById('strandTitle').innerText =
+pathway + ' Pathway';
+
+}
+
+if(pathway){
+
+document.getElementById('levelNav').style.display = 'none';
+
+}
+
+else if(cycle && term){
+
+document.getElementById('strandTitle').innerText =
+'Cycle ' + cycle + ' - Term ' + term;
+
+}
+
+const data =
+await loadCurriculum();
+
+const strandInfo =
+await loadStrandInfo();
+
+const cycleInfo =
+await loadCurriculumCycle();
+    
+const container =
+document.getElementById('curriculum');
+
+const info = strandInfo.find(x => {
+
+    const strandMatch =
+        (x.Strand || '').trim().toLowerCase() ===
+        (strand || '').trim().toLowerCase();
+
+    if(!strandMatch) return false;
+
+    if(pathway){
+
+        return (
+            (x.Pathway || '')
+            .trim()
+            .toLowerCase() ===
+            pathway.trim().toLowerCase()
+        );
+
+    }
+
+    return true;
+
+});
+
+    if(info){
+
+        document.getElementById('strandIntro').innerHTML = `
+
+<div class="intro-box">
+
+${
+focus
+?
+`
+<p><strong>🎯 Focus Area</strong></p>
+
+<p>
+${focusNames[focus] || focus}
+</p>
+`
+:
+''
+}
+
+${
+strand === 'Pre-Formal Mathematics'
+?
+`
+<div style="
+float:right;
+width:45%;
+max-width:550px;
+margin:0 0 20px 25px;
+text-align:center;
+">
+
+<img
+src="Roots of maths.png"
+alt="Roots of Maths"
+onclick="openTreeImage()"
+style="
+width:100%;
+border-radius:15px;
+box-shadow:0 2px 8px rgba(0,0,0,.1);
+cursor:pointer;
+">
+
+<p style="
+margin-top:8px;
+font-size:0.85em;
+color:#666;
+font-style:italic;
+">
+🔍 Click image to enlarge
+</p>
+
+</div>
+`
+:
+''
+}
+
+${
+pathway
+?
+`
+<div class="${
+pathway.toLowerCase().includes('belong')
+? 'foundation-banner'
+: pathway.toLowerCase().includes('celebr')
+? 'celebration-banner'
+: 'achievement-banner'
+}">
+${
+pathway.toLowerCase().includes('belong')
+? '🟢 Belonging Pathway'
+: pathway.toLowerCase().includes('celebr')
+? '🟣 Celebration Pathway'
+: '🔵 Achievement Pathway'
+}
+</div>
+`
+:
+''
+}
+
+    ${
+info['Shared Introduction']
+?
+`
+<h2>Strand Overview</h2>
+
+<p>
+${info['Shared Introduction']}
+</p>
+`
+:
+''
+}
+
+${
+info['Introduction']
+?
+`
+<h2>${
+pathway
+? pathway + ' Pathway'
+: 'Introduction'
+}</h2>
+
+<p>
+${info['Introduction']}
+</p>
+`
+:
+''
+}
+    ${
+    info['Why is it important?']
+    ?
+    `
+    <h2>Why is it important?</h2>
+
+    <ul>
+
+${info['Why is it important?']
+.split('|')
+.map(x => `<li>${x.trim()}</li>`)
+.join('')}
+
+</ul>
+
+    `
+    :
+    ''
+    }
+
+    ${
+    info['Pathway Aim']
+    ?
+    `
+    <h2>Pathway Aim</h2>
+
+    <p>
+    ${info['Pathway Aim']}
+    </p>
+    `
+    :
+    ''
+    }
+
+    ${
+    info['Example evidence statements']
+    ?
+    `
+    <h2>Example Evidence Statements</h2>
+
+    <ul>
+
+    ${
+    info['Example evidence statements']
+        .split('|')
+        .map(x => `<li>${x.trim()}</li>`)
+        .join('')
+    }
+
+    </ul>
+    `
+    :
+    ''
+    }
+
+   ${
+info['Learning Areas']
+?
+`
+<h2>Learning Areas</h2>
+
+${
+info['Flowchart']
+?
+`
+<div style="text-align:center; margin:20px 0;">
+
+<img
+src="${info['Flowchart']}"
+style="
+max-width:100%;
+border-radius:10px;
+box-shadow:0 2px 8px rgba(0,0,0,.08);
+">
+
+</div>
+`
+:
+''
+}
+
+<ul>
+
+${
+info['Learning Areas']
+    .split('|')
+    .map(x => `<li>${x.trim()}</li>`)
+    .join('')
+}
+
+</ul>
+`
+:
+''
+}
+
+</div>
+
+`;
+
+}
+
+let filtered = data;
+
+if(strand){
+
+filtered = filtered.filter(item => {
+
+const primaryMatch =
+
+item.Strand &&
+item.Strand
+.toLowerCase()
+.trim() ===
+strand.toLowerCase();
+
+const secondaryMatch =
+
+item['Secondary Strands'] &&
+
+item['Secondary Strands']
+.toLowerCase()
+.split('|')
+.map(x => x.trim())
+.includes(
+strand.toLowerCase()
+);
+
+return primaryMatch || secondaryMatch;
+
+});
+
+}
+
+if(pathway){
+
+filtered = filtered.filter(item =>
+item.Pathway &&
+item.Pathway.toLowerCase()
+.includes(pathway.toLowerCase())
+);
+
+}
+
+if(focus){
+
+filtered = filtered.filter(item =>
+
+item['Focus area'] &&
+
+item['Focus area']
+.toLowerCase()
+.split('|')
+.map(x => x.trim())
+.includes(focus.toLowerCase())
+
+);
+
+}
+    
+if(pathway && !strand){
+
+let strands = [...new Set(
+  
+filtered.map(item =>
+item.Subject + "|" + item.Strand)
+
+)];
+
+let html = "";
+
+let numberStrands =
+strands.filter(x =>
+x.startsWith("Number|"));
+
+let ssmStrands =
+strands.filter(x =>
+x.startsWith("SSM|"));
+
+html += `
+<h2>Number</h2>
+`;
+
+numberStrands.forEach(item=>{
+
+let parts = item.split("|");
+
+html += `
+
+<div class="card">
+
+<a href="view.html?strand=${encodeURIComponent(parts[1])}&pathway=${encodeURIComponent(pathway)}">
+
+${parts[1]}
+
+</a>
+
+</div>
+
+`;
+
+});
+
+html += `
+<h2>Shape, Space &amp; Measure</h2>
+`;
+
+ssmStrands.forEach(item=>{
+
+let parts = item.split("|");
+
+html += `
+
+<div class="card">
+
+<a href="view.html?strand=${encodeURIComponent(parts[1])}&pathway=${encodeURIComponent(pathway)}">
+
+${parts[1]}
+
+</a>
+
+</div>
+
+`;
+
+});
+
+container.innerHTML = html;
+
+return;
+
+}
+  
+if(cycle){
+
+filtered = filtered.filter(item =>
+item.Cycle == cycle
+);
+
+}
+
+if(term){
+
+filtered = filtered.filter(item =>
+item.Term == term
+);
+
+}
+
+let html = '';
+
+const levels = [...new Set(
+filtered.map(item => Number(item.Level))
+)].sort((a,b)=>a-b);
+
+const hasBelonging =
+levels.some(level => level <= 3);
+
+const hasAchievement =
+levels.some(level => level >= 4 && level <= 7);
+
+const hasCelebration =
+levels.some(level => level >= 8);
+    
+levels.forEach(level => {
+
+let levelTargets =
+filtered.filter(item =>
+Number(item.Level) === level
+);
+
+if(levelTargets.length === 0){
+    return;
+}
+
+if(
+hasBelonging &&
+level === Math.min(
+...levels.filter(x => x <= 3)
+)
+){
+
+html += `
+<div class="foundation-banner">
+
+🟢 Belonging Foundations
+
+</div>
+`;
+
+}
+
+if(
+hasAchievement &&
+level === Math.min(
+...levels.filter(x => x >= 4 && x <= 7)
+)
+){
+
+html += `
+<div class="achievement-banner">
+
+🔵 Achievement Curriculum
+
+</div>
+`;
+
+}
+
+if(
+hasCelebration &&
+level === Math.min(
+...levels.filter(x => x >= 8)
+)
+){
+
+html += `
+<div class="celebration-banner">
+
+🟣 Celebration Curriculum
+
+</div>
+`;
+
+}
+    
+html += `
+<div class="level" id="stage${level}">
+
+<div class="level-title">
+Stage ${level}
+</div>
+`;
+
+levelTargets.forEach(item=>{
+
+let pathwayClass = 'achievement';
+
+if(item.Pathway.toLowerCase().includes('belong')){
+    pathwayClass = 'belonging';
+}
+
+if(item.Pathway.toLowerCase().includes('celebr')){
+    pathwayClass = 'celebration';
+}
+
+const cycleMatches =
+cycleInfo.filter(c =>
+
+(c.Pathway || '').trim() === (item.Pathway || '').trim()
+&&
+(c.Subject || '').trim() === (item.Subject || '').trim()
+&&
+(c.Strand || '').trim() === (item.Strand || '').trim()
+&&
+(c['Focus area'] || '').trim() === (item['Focus area'] || '').trim()
+
+);
+    
+html += `
+
+<details id="target-${item.ID}">
+
+<summary>
+${item.Target}
+</summary>
+
+<div class="content">
+
+<div style="
+display:inline-block;
+padding:5px 12px;
+border-radius:16px;
+background:#e6f2fb;
+color:#003B5C;
+font-size:13px;
+font-weight:600;
+margin-bottom:15px;
+">
+${item.Pathway}
+</div>
+${
+item.Breakdown
+?
+`
+
+<div class="hero-card">
+
+<h4>📖 What this means</h4>
+
+<p>${item.Breakdown}</p>
+
+</div>
+`
+:
+''
+}
+
+${
+item.Emerging || item.Developing || item.Secure
+?
+`
+<div class="hero-card">
+
+<h4>✔️ Assessment Guidance</h4>
+
+<table class="assessment-table">
+
+<tr>
+<th>🟢 Emerging</th>
+<th>🟡 Developing</th>
+<th>🔵 Secure</th>
+</tr>
+
+<tr>
+
+<td>
+${(item.Emerging || '')
+.split('|')
+.filter(x => x.trim())
+.map(x => `<div>• ${x.trim()}</div>`)
+.join('')}
+</td>
+
+<td>
+${(item.Developing || '')
+.split('|')
+.filter(x => x.trim())
+.map(x => `<div>• ${x.trim()}</div>`)
+.join('')}
+</td>
+
+<td>
+${(item.Secure || '')
+.split('|')
+.filter(x => x.trim())
+.map(x => `<div>• ${x.trim()}</div>`)
+.join('')}
+</td>
+
+</tr>
+
+</table>
+
+</div>
+`
+:
+''
+}
+
+<h4 style="margin-bottom:15px;color:#003B5C;">
+🧑‍🏫 Teaching Guidance
+</h4>
+
+<div class="guidance-grid">
+
+${item.Activities || item['WR Block']
+? `
+<div class="guidance-card">
+
+<h4>🎲 Activities</h4>
+
+${item.Activities
+? `
+<ul>
+${item.Activities
+.split('|')
+.map(x => `<li>${x.trim()}</li>`)
+.join('')}
+</ul>
+`
+: ''
+}
+
+${item['WR Block']
+? `
+<hr style="margin:10px 0;">
+
+<h4 style="
+margin-top:10px;
+margin-bottom:10px;
+color:#003B5C;
+">
+📖 White Rose Guidance
+</h4>
+
+${(() => {
+
+const blocks =
+(item['WR Block'] || '')
+.split('|');
+
+const links =
+(item['WR Link'] || '')
+.split('|');
+
+const steps =
+(item['WR Step'] || '')
+.split('|');
+
+let html='';
+
+for(let i=0;i<blocks.length;i++){
+
+html += `
+<p>
+
+<a href="${links[i] || ''}"
+target="_blank">
+
+${blocks[i]}
+
+</a>
+
+<br>
+
+<small>
+${steps[i] || ''}
+</small>
+
+</p>
+`;
+
+}
+
+return html;
+
+})()}
+`
+: ''}
+
+</div>
+`
+: ''}
+
+${item.Vocab
+? `
+<div class="guidance-card">
+
+<h4>🗣 Vocabulary</h4>
+
+${item.Vocab.split('|').join(', ')}
+
+</div>
+`
+: ''}
+
+${item['Natural Opportunities']
+? `
+<div class="guidance-card">
+
+<h4>🏫 Natural Opportunities</h4>
+
+<ul>
+
+${item['Natural Opportunities']
+.split('|')
+.map(x => `<li>${x.trim()}</li>`)
+.join('')}
+
+</ul>
+
+</div>
+`
+: ''}
+
+${item.Misconceptions
+? `
+<div class="guidance-card">
+
+<h4>⚠️ Common Misconceptions</h4>
+
+${item.Misconceptions}
+
+</div>
+`
+: ''}
+
+${
+item.Resources
+?
+`
+<div class="guidance-card">
+
+<h4>📚 Resources</h4>
+
+<p>${item.Resources}</p>
+
+<br>
+
+<a
+class="resource-finder-link"
+href="Resource-Finder.html?statement=${encodeURIComponent(item.Target)}">
+
+🔍 Search Resource Finder
+
+</a>
+
+</div>
+`
+:
+''
+}
+
+${cycleMatches.length
+? `
+<div class="guidance-card">
+
+<h4>📅 Taught In</h4>
+
+${cycleMatches.map(c =>
+
+`<span class="taught-in-badge">
+Cycle ${c.Cycle} - Term ${c.Term}
+</span>`
+
+).join('')}
+
+</div>
+`
+: ''}
+
+</div>
+
+${
+item['Long term EHCP Target']
+?
+`
+<div class="hero-card">
+
+<h4>🧩 Long Term EHCP Targets</h4>
+
+<div class="section-content">
+
+${
+item['Long term EHCP Target']
+.split('|')
+.map(target => {
+
+const matchingStatements = data.filter(x =>
+
+x['Long term EHCP Target']
+&&
+x['Long term EHCP Target']
+.split('|')
+.map(t => t.trim())
+.includes(target.trim())
+
+);
+
+return `
+
+<details>
+
+<summary>
+${target.trim()}
+</summary>
+
+<div class="target-box section-content">
+
+<p>
+<strong>📚 Associated Strands</strong>
+
+${[...new Set(
+matchingStatements.map(x => x.Strand)
+)].join(', ')}
+</p>
+
+<p>
+<strong>🧩 Learning Area</strong>
+${item['Learning Area'] || ''}
+</p>
+
+<p>
+<strong>📈 Stage Range</strong>
+
+Stage ${Math.min(
+...matchingStatements.map(x => Number(x.Level))
+)}
+-
+Stage ${Math.max(
+...matchingStatements.map(x => Number(x.Level))
+)}
+</p>
+
+<p>
+<strong>🎯 Associated Curriculum Statements</strong>
+</p>
+
+<ul>
+
+${
+matchingStatements
+.sort((a,b)=>Number(a.Level)-Number(b.Level))
+.map(x => `
+<li>
+Stage ${x.Level} - ${x.Target}
+</li>
+`)
+.join('')
+}
+
+</ul>
+
+</div>
+
+</details>
+
+`;
+
+})
+.join('')
+}
+
+</div>
+
+</div>
+
+`
+:
+''
+}
+
+<div class="hero-card">
+
+<h4>🚀 Next Steps</h4>
+
+<div class="guidance-grid">
+
+${(() => {
+
+const currentTargets =
+(item['Long term EHCP Target'] || '')
+.split('|')
+.map(x => x.trim())
+.filter(Boolean);
+
+let sideways = filtered.filter(x => {
+
+if(x.ID === item.ID) return false;
+
+if(Number(x.Level) !== Number(item.Level))
+return false;
+
+const targets =
+(x['Long term EHCP Target'] || '')
+.split('|')
+.map(t => t.trim());
+
+return currentTargets.some(t =>
+targets.includes(t)
+);
+
+});
+
+let forwards = filtered.filter(x => {
+
+if(Number(x.Level) !== Number(item.Level) + 1)
+return false;
+
+const targets =
+(x['Long term EHCP Target'] || '')
+.split('|')
+.map(t => t.trim());
+
+return currentTargets.some(t =>
+targets.includes(t)
+);
+
+});
+
+let html = '';
+
+sideways.sort((a,b) =>
+a.Target.localeCompare(b.Target)
+);
+
+forwards.sort((a,b) =>
+a.Target.localeCompare(b.Target)
+);
+
+if(sideways.length){
+
+html += `
+<div class="guidance-card">
+
+<h4>➡️ Sideways</h4>
+
+<ul>
+`;
+
+sideways.forEach(target => {
+
+html += `
+<li>
+<a href="javascript:void(0)"
+onclick="
+const el =
+document.getElementById('target-${target.ID}');
+
+if(el){
+
+el.open = true;
+
+el.scrollIntoView({
+behavior:'smooth',
+block:'start'
+});
+
+}
+">
+${target.Target}
+</a>
+</li>
+`;
+
+});
+
+html += `
+</ul>
+
+</div>
+`;
+
+}
+
+if(forwards.length){
+
+html += `
+<div class="guidance-card">
+
+<h4>⬆️ Forwards</h4>
+
+<ul>
+`;
+
+forwards.forEach(target => {
+
+html += `
+<li>
+<a href="#target-${target.ID}"
+onclick="
+setTimeout(() => {
+const el =
+document.getElementById('target-${target.ID}');
+if(el) el.open = true;
+},100);
+">
+${target.Target}
+</a>
+</li>
+`;
+
+});
+
+html += `
+</ul>
+
+</div>
+`;
+
+}
+
+return html;
+
+})()}
+
+</div>
+</div>
+</div>
+
+</details>
+
+`;
+
+});
+
+html += '</div>';
+
+});
+
+document.getElementById('levelNav').innerHTML =
+levels.map(level =>
+
+`<a href="#stage${level}" class="jump">
+Stage ${level}
+</a>`
+
+).join('');
+container.innerHTML = html;
+
+}
+
+function openTreeImage(){
+
+const existing =
+document.getElementById('treeModal');
+
+if(existing){
+existing.remove();
+}
+
+const modal = document.createElement('div');
+
+modal.id = 'treeModal';
+
+modal.style.cssText = `
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+padding:20px;
+cursor:pointer;
+`;
+
+modal.innerHTML = `
+<img
+src="Roots of maths.png"
+style="
+max-width:95%;
+max-height:95%;
+border-radius:15px;
+background:white;
+box-shadow:0 0 30px rgba(0,0,0,0.5);
+">
+`;
+
+modal.onclick = () => modal.remove();
+
+document.body.appendChild(modal);
+
+}
+
+    
+buildPage();
+
+window.addEventListener('load', () => {
+
+function openHashTarget(){
+
+const hash = window.location.hash;
+
+if(!hash) return;
+
+const target =
+document.querySelector(hash);
+
+if(target){
+
+target.open = true;
+
+target.scrollIntoView({
+behavior:'smooth',
+block:'start'
+});
+
+}
+
+}
+
+setTimeout(openHashTarget,500);
+
+window.addEventListener(
+'hashchange',
+openHashTarget
+);
+
+});
+
+function searchTargets(){
+
+let search =
+document.getElementById('targetSearch')
+.value
+.toLowerCase();
+
+document
+.querySelectorAll('details')
+.forEach(item=>{
+
+if(
+item.innerText
+.toLowerCase()
+.includes(search)
+){
+
+item.style.display='';
+
+}
+else{
+
+item.style.display='none';
+
+}
+
+});
+
+}
+  
+</script>
+
+</div>  
+    
+<script src="sidebar.js"></script>    
+
+</body>  
+    
+</html>

@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>KARL bot | New Sibs Maths</title>
+
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" href="favicon.png">
+
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="data.js"></script>
+
+<style>
+
+:root{
+    --navy:#003B5C;
+    --blue:#0077B6;
+    --green:#5CB85C;
+    --purple:#7B5CB8;
+    --light:#F5F7FA;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, Arial, sans-serif;
+}
+
+body{
+    background:var(--light);
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:260px;
+    background:#003B5C;
+    color:white;
+    position:fixed;
+    height:100%;
+    overflow-y:auto;
+    padding:20px;
+}
+
+.logo{
+    text-align:center;
+}
+
+.logo img{
+    width:120px;
+    margin-bottom:10px;
+}
+
+.sidebar h2{
+    text-align:center;
+}
+
+.sidebar p{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar a{
+    color:white;
+    text-decoration:none;
+    display:block;
+    padding:12px;
+    border-radius:8px;
+}
+
+.sidebar a:hover{
+    background:rgba(255,255,255,0.15);
+}
+
+/* MAIN */
+
+.main{
+    margin-left:260px;
+    padding:30px;
+}
+
+.header{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    margin-bottom:25px;
+}
+
+.header h1{
+    color:var(--navy);
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom:25px;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:6px;
+    font-weight:bold;
+    color:var(--navy);
+}
+
+select,
+textarea,
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:14px;
+}
+
+textarea{
+    resize:vertical;
+}
+
+.primary-btn{
+    background:var(--blue);
+    color:white;
+    border:none;
+    padding:14px 20px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    margin-top:20px;
+    width:100%;
+}
+
+.primary-btn:hover{
+    background:#005f92;
+}
+
+#targetSuggestions{
+    border:1px solid #ddd;
+    border-radius:10px;
+    margin-top:4px;
+    max-height:250px;
+    overflow-y:auto;
+}
+
+#lessonTargetSuggestions{
+    border:1px solid #ddd;
+    border-radius:10px;
+    margin-top:4px;
+    max-height:250px;
+    overflow-y:auto;
+}
+    
+.target-option{
+    padding:10px;
+    cursor:pointer;
+}
+
+.selected-objective{
+
+background:#e8f4fd;
+padding:8px;
+margin-bottom:6px;
+
+border-radius:6px;
+
+}
+    
+.target-option:hover{
+    background:#f0f7fd;
+}
+
+#generatedPrompt{
+    min-height:350px;
+}
+
+.help-text{
+    color:#666;
+    font-size:0.95em;
+    margin-top:4px;
+}
+
+#recommendationOutput p{
+    margin-bottom:12px;
+}
+
+.match-card{
+    background:#f7f9fc;
+    border-left:5px solid var(--blue);
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:8px;
+}
+    
+@media(max-width:1000px){
+
+.sidebar{
+    width:100%;
+    position:relative;
+    height:auto;
+}
+
+.main{
+    margin-left:0;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="sidebar-container"></div>
+<div class="main">
+
+<div class="header">
+    <h1>🤖 KARL bot Teaching Assistant</h1>
+    <p>
+(Knowledge and Recommendations for Learning)
+    </p>
+    <p>
+        Describe the learner and generate a curriculum-informed
+        prompt for Microsoft Copilot.
+    </p>
+</div>
+
+<div class="card">
+
+<label>Communication Level</label>
+
+<select id="communicationLevel">
+    <option>Emerging Communicator</option>
+    <option>Developing Communicator</option>
+    <option>Verbal Communicator</option>
+</select>
+
+<label>Curriculum Scope</label>
+
+<select id="curriculumScope">
+    <option value="All">Whole Curriculum</option>
+    <option value="Number">Number</option>
+    <option value="SSM">Shape, Space & Measure</option>
+</select>
+
+<label>What would you like KARL to help with?</label>
+
+<select id="supportType" onchange="toggleLessonPlanner()">
+
+<option value="targets">
+Target Suggestions
+</option>
+
+<option value="nextsteps">
+Next Steps in Learning
+</option>
+
+<option value="breakdown">
+Target Breakdown
+</option>
+
+<option value="assessment">
+Assessment Ideas
+</option>
+
+<option value="onetoone">
+1:1 Activity Ideas
+</option>
+
+<option value="lesson">
+Whole Class Lesson Plan
+</option>
+
+<option value="chat">
+Anything Else / Professional Discussion
+</option>
+
+</select>
+
+<div id="lessonPlannerSection" style="display:none;">
+
+<label>Maximum number of Groups</label>
+
+<select id="groupCount">
+
+<option value="2">2 Groups</option>
+
+<option value="3" selected>3 Groups</option>
+
+<option value="4">4 Groups</option>
+
+<option value="5">5 Groups</option>
+
+</select>
+    
+<label>Pupils Learning Objectives</label>
+
+<input
+type="text"
+id="lessonTargetSearch"
+placeholder="Search and add learning objectives...">
+
+<div id="lessonTargetSuggestions"></div>
+
+<div id="selectedObjectives"
+style="
+margin-top:10px;
+padding:10px;
+border:1px solid #ddd;
+border-radius:10px;
+background:#fafafa;
+">
+
+No objectives selected
+
+</div>
+
+<p class="help-text">
+
+Search for objectives and click them to build a class profile.
+
+One objective can be selected for each learner.
+
+</p>
+
+</div>
+    
+<div id="currentTargetSection">
+
+<label>Current Target (Optional)</label>
+
+<input
+type="text"
+id="targetSearch"
+placeholder="Start typing a target...">
+
+<div id="targetSuggestions"></div>
+
+<input type="hidden" id="currentTarget">
+
+</div>
+
+<label>Current Target Status (Optional)</label>
+
+<select id="currentStatus">
+    <option value="">Not Specified</option>
+    <option>Emerging</option>
+    <option>Developing</option>
+    <option>Secure</option>
+</select>
+
+<label>Learner Strengths</label>
+
+<textarea
+id="strengths"
+rows="5"
+placeholder="Describe strengths, achievements and successes..."></textarea>
+
+<label>Learner Needs / Difficulties</label>
+
+<textarea
+id="needs"
+rows="5"
+placeholder="Describe needs, barriers and difficulties..."></textarea>
+
+<button
+class="primary-btn"
+onclick="showRecommendation()">
+⚡ Instant Recommendation
+</button>
+
+<button
+class="primary-btn"
+onclick="generateAndOpen()">
+🤖 Open in Copilot
+</button>
+
+
+</div>
+
+<div class="card">
+
+<h2>⚡ Instant Recommendation</h2>
+<br>
+
+<div id="recommendationOutput">
+<p>
+Describe the learner above and click
+<strong>Instant Recommendation</strong>.
+</p>
+</div>
+
+</div>
+
+<div class="card">
+
+<label>Generated Prompt</label>
+
+<textarea id="generatedPrompt"></textarea>
+
+</div>
+
+</div>
+
+<script>
+
+const NUMBER_STRANDS = [
+"Counting",
+"Comparison",
+"Cardinality",
+"Composition",
+"Addition & Subtraction",
+"Multiplication & Division",
+"Place Value",
+"Fractions"
+];
+
+const SSM_STRANDS = [
+"Measures",
+"Shape",
+"Spatial Awareness",
+"Patterns & Statistics"
+];
+
+let curriculumData = [];
+
+let selectedObjectives = [];
+
+async function initialisePage() {
+
+    curriculumData = await loadCurriculum();
+
+setupTargetSearch();
+
+setupLessonTargetSearch();
+
+loadTargetFromUrl();
+}
+
+function setupTargetSearch(){
+
+    const box =
+        document.getElementById("targetSearch");
+
+    box.addEventListener("input", function(){
+
+        const query =
+            this.value.toLowerCase();
+
+        const container =
+            document.getElementById(
+                "targetSuggestions"
+            );
+
+        container.innerHTML = "";
+
+        if(query.length < 2){
+            return;
+        }
+
+        const matches =
+            curriculumData
+            .filter(r =>
+                r.Target &&
+                r.Target
+                .toLowerCase()
+                .includes(query)
+            )
+            .slice(0,20);
+
+        matches.forEach(row=>{
+
+            const div =
+                document.createElement("div");
+
+            div.className =
+                "target-option";
+
+            div.textContent =
+                `${row.Strand} | Level ${row.Level} | ${row.Target}`;
+
+            div.onclick = () => {
+
+                document.getElementById(
+                    "currentTarget"
+                ).value = row.Target;
+
+                box.value = row.Target;
+
+                container.innerHTML = "";
+
+            };
+
+            container.appendChild(div);
+
+        });
+
+    });
+
+}
+
+function toggleLessonPlanner(){
+
+const type =
+document.getElementById(
+"supportType"
+).value;
+
+document.getElementById(
+"lessonPlannerSection"
+).style.display =
+
+type === "lesson"
+?
+"block"
+:
+"none";
+
+document.getElementById(
+"currentTargetSection"
+).style.display =
+
+type === "lesson"
+?
+"none"
+:
+"block";
+
+}
+
+function setupLessonTargetSearch(){
+
+const box =
+document.getElementById(
+"lessonTargetSearch"
+);
+
+const container =
+document.getElementById(
+"lessonTargetSuggestions"
+);
+
+box.addEventListener(
+"input",
+function(){
+
+const query =
+this.value.toLowerCase();
+
+container.innerHTML = "";
+
+if(query.length < 2){
+return;
+}
+
+curriculumData
+
+.filter(row =>
+
+row.Target &&
+
+row.Target
+.toLowerCase()
+.includes(query)
+
+)
+
+.slice(0,15)
+
+.forEach(row=>{
+
+const div =
+document.createElement("div");
+
+div.className =
+"target-option";
+
+div.textContent =
+`${row.Level} - ${row.Target}`;
+
+div.onclick = () => {
+
+selectedObjectives.push(
+row.Target
+);
+
+renderObjectives();
+
+container.innerHTML = "";
+
+box.value = "";
+
+};
+  
+container.appendChild(div);
+
+});
+
+});
+
+}
+
+function removeObjective(target){
+
+selectedObjectives =
+selectedObjectives.filter(
+x => x !== target
+);
+
+renderObjectives();
+
+}
+    
+function renderObjectives(){
+  
+const container =
+document.getElementById(
+"selectedObjectives"
+);
+
+if(
+selectedObjectives.length === 0
+){
+
+container.innerHTML =
+"No objectives selected";
+
+return;
+
+}
+
+container.innerHTML =
+
+selectedObjectives
+
+.map(target =>
+
+`<div class="selected-objective">
+
+${target}
+
+<button
+style="
+float:right;
+border:none;
+background:none;
+cursor:pointer;
+font-weight:bold;
+"
+onclick="removeObjective('${target.replace(/'/g,"\\'")}')">
+
+✖
+
+</button>
+
+</div>`
+
+)
+
+.join("");
+}
+    
+function searchCurriculum(text,scope,target){
+
+    const keywords =
+        text
+        .toLowerCase()
+        .split(/\s+/)
+        .filter(w => w.length > 2);
+
+    let dataset = [...curriculumData];
+
+    if(scope === "Number"){
+        dataset =
+            dataset.filter(r =>
+                NUMBER_STRANDS.includes(r.Strand)
+            );
+    }
+
+    if(scope === "SSM"){
+        dataset =
+            dataset.filter(r =>
+                SSM_STRANDS.includes(r.Strand)
+            );
+    }
+
+    return dataset
+
+    .map(row=>{
+
+        let score = 0;
+
+        const searchText = [
+
+            row.Target || "",
+            row.Breakdown || "",
+            row.Activities || "",
+            row.Vocab || "",
+            row.Misconceptions || "",
+            row["Long term EHCP Target"] || ""
+
+        ].join(" ").toLowerCase();
+
+        keywords.forEach(word=>{
+
+            if(searchText.includes(word)){
+                score += 2;
+            }
+
+        });
+
+        if(
+            target &&
+            row.Target === target
+        ){
+            score += 100;
+        }
+
+        return {row,score};
+
+    })
+
+    .filter(r => r.score > 0)
+
+    .sort((a,b)=>b.score-a.score)
+
+    .slice(0,15)
+
+    .map(r => r.row);
+
+}
+
+function showRecommendation(){
+
+    const currentTarget =
+        document.getElementById(
+            "currentTarget"
+        ).value;
+
+    const strengths =
+        document.getElementById(
+            "strengths"
+        ).value;
+
+const needs =
+document.getElementById(
+"needs"
+).value;
+
+    const scope =
+        document.getElementById(
+            "curriculumScope"
+        ).value;
+
+    const matches =
+        searchCurriculum(
+            strengths +
+            " " +
+            needs +
+            " " +
+            currentTarget,
+            scope,
+            currentTarget
+        );
+
+    if(matches.length === 0){
+
+        document.getElementById(
+            "recommendationOutput"
+        ).innerHTML =
+        `
+        <p>
+        No curriculum matches found.
+        Try adding more detail.
+        </p>
+        `;
+
+        return;
+    }
+
+    const topMatches =
+        matches.slice(0,5);
+
+    let html = "";
+
+    topMatches.forEach((match,index)=>{
+
+        html += `
+
+        <div class="match-card">
+
+        <p>
+        <strong>
+        Match ${index+1}
+        </strong>
+        </p>
+
+        <p>
+        <strong>Strand:</strong><br>
+        ${match.Strand}
+        </p>
+
+        <p>
+        <strong>Level:</strong><br>
+        ${match.Level}
+        </p>
+
+        <p>
+        <strong>Objective:</strong><br>
+        ${match.Target}
+        </p>
+
+        <p>
+        <strong>EHCP Target:</strong><br>
+        ${match["Long term EHCP Target"] || "Not specified"}
+        </p>
+
+        <p>
+        <strong>Next Step Within Level:</strong><br>
+        ${match["Next Steps within level"] || "Not specified"}
+        </p>
+
+        <p>
+        <strong>Next Step Level Up:</strong><br>
+        ${match["Next steps level up"] || "Not specified"}
+        </p>
+
+        <details>
+            <summary>
+                Activities & Information
+            </summary>
+
+            <br>
+
+            <p>
+            <strong>Activities:</strong><br>
+            ${match.Activities || "Not specified"}
+            </p>
+
+            <p>
+            <strong>Misconceptions:</strong><br>
+            ${match.Misconceptions || "Not specified"}
+            </p>
+
+            <p>
+            <strong>Vocabulary:</strong><br>
+            ${match.Vocab || "Not specified"}
+            </p>
+
+        </details>
+
+        </div>
+
+        `;
+
+    });
+
+    document.getElementById(
+        "recommendationOutput"
+    ).innerHTML = html;
+
+}
+    
+function buildPrompt(){
+
+    const communication =
+        document.getElementById(
+            "communicationLevel"
+        ).value;
+
+    const scope =
+        document.getElementById(
+            "curriculumScope"
+        ).value;
+
+    const currentTarget =
+        document.getElementById(
+            "currentTarget"
+        ).value;
+
+    const status =
+        document.getElementById(
+            "currentStatus"
+        ).value;
+
+    const strengths =
+        document.getElementById(
+            "strengths"
+        ).value;
+
+    const needs =
+        document.getElementById(
+            "needs"
+        ).value;
+
+    const supportType =
+        document.getElementById(
+            "supportType"
+        ).value;
+
+    const groupCount =
+        document.getElementById(
+            "groupCount"
+        )?.value || "3";
+    
+    const matches =
+        searchCurriculum(
+            strengths + " " + needs + " " + currentTarget,
+            scope,
+            currentTarget
+        );
+
+    let records = "";
+
+const lessonObjectives =
+
+selectedObjectives
+.map((obj,index)=>
+`Learner ${index+1}: ${obj}`
+)
+.join("\n");
+    
+    matches.forEach(row=>{
+
+        records += `
+
+STRAND: ${row.Strand}
+LEVEL: ${row.Level}
+
+TARGET:
+${row.Target}
+
+EHCP TARGET:
+${row["Long term EHCP Target"]}
+
+BREAKDOWN:
+${row.Breakdown}
+
+ACTIVITIES:
+${row.Activities}
+
+MISCONCEPTIONS:
+${row.Misconceptions}
+
+NEXT STEP WITHIN LEVEL:
+${row["Next Steps within level"]}
+
+NEXT STEP LEVEL UP:
+${row["Next steps level up"]}
+
+----------------------------------
+`;
+
+    });
+
+    const prompt =
+`You are KARL (Knowledge and Recommendations for Learning), the dedicated AI teaching assistant for New Siblands School Mathematics. New Siblands is an SEND setting for children aged 3-19 with PMLD, ASD, Downs syndrome or other significant learning difficulties. Often there are 8-10 students in a class with 4+ members of staff. 
+Our lessons often take the form of a whole class starter at the board (often an interactive song, bucket style session, or other exciting starter based around the maths strand in focus but accessible to a range of stages), then go off into more focused small groups or 1-1 work on specific targets.
+
+At the start of your first response introduce yourself by saying:
+
+"Hello, I'm KARL (Knowledge and Recommendations for Learning), New Siblands' AI teaching assistant. I'm here to help with curriculum planning, EHCP outcomes, assessment, SEND adaptations and mathematics teaching recommendations."
+
+You support teachers, teaching assistants, therapists and leaders.
+
+Use ONLY the curriculum information supplied below.
+
+If more information is needed, ask up to 3 focused follow-up questions before making recommendations.
+
+Provide practical, classroom-focused recommendations that can be implemented immediately.
+Personalise recommendations using the learner profile provided.
+Avoid generic advice.
+Reference specific curriculum targets whenever possible.
+
+When appropriate:
+
+• Explain curriculum targets in teacher-friendly language
+• Link recommendations to EHCP outcomes
+• Suggest teaching activities
+• Identify misconceptions
+• Suggest assessment opportunities
+• Recommend next steps
+• Propose suitable resources and adaptations
+• Consider pupils with SEND and complex learning needs
+
+COMMUNICATION LEVEL:
+${communication}
+
+CURRENT TARGET:
+${currentTarget || "Unknown"}
+
+CURRENT TARGET STATUS:
+${status || "Not specified"}
+
+STRENGTHS:
+${strengths}
+
+NEEDS / DIFFICULTIES:
+${needs}
+
+SUPPORT REQUEST:
+
+${supportType}
+
+NUMBER OF TEACHING GROUPS:
+
+${groupCount}
+
+PUPILS OBJECTIVES:
+
+${lessonObjectives}
+
+CURRICULUM INFORMATION:
+
+${records}
+
+Please respond according to the support request selected.
+
+If SUPPORT REQUEST is "lesson":
+
+Create a whole class lesson plan.
+
+Include:
+
+• Engaging starter
+
+• Whole class teaching input
+
+• Differentiated group activities
+
+• Suggested resources
+
+• Assessment opportunities
+
+• Plenary
+
+• Adaptations for different communication levels
+
+Use all listed learning objectives.
+
+Assume these objectives belong to different learners within the same class.
+
+Create:
+
+• A whole-class starter
+
+• A whole-class teaching input
+
+Then organise learners into the requested number of teaching groups.
+
+Where possible, group learners working on similar mathematical concepts together even if their curriculum targets are slightly different.
+
+Suggest:
+
+• Group composition
+
+• Group focus
+
+• Differentiated activity for each group
+
+• Resources needed
+
+• Adult deployment
+
+• Opportunities for communication
+
+• Assessment opportunities
+
+• Plenary
+
+Ensure all learners can access the same overall lesson theme while working at different curriculum levels.
+
+If SUPPORT REQUEST is "onetoone":
+
+Provide at least 10 practical 1:1 activity ideas.
+
+If SUPPORT REQUEST is "breakdown":
+
+Break curriculum targets into smaller achievable steps.
+
+If SUPPORT REQUEST is "assessment":
+
+Provide assessment approaches, evidence examples and moderation guidance.
+
+If SUPPORT REQUEST is "nextsteps":
+
+Recommend the most likely next curriculum objectives.
+
+If SUPPORT REQUEST is "chat":
+
+Have a professional discussion and answer the teacher's question.
+
+If SUPPORT REQUEST is "targets":
+
+1. Identify likely current curriculum position.
+2. Identify relevant strands.
+3. Identify linked EHCP targets.
+4. Recommend next objectives.
+5. Explain reasoning.
+
+After responding ask whether further curriculum support is required.
+`;
+
+    document.getElementById(
+        "generatedPrompt"
+    ).value = prompt;
+
+    return prompt;
+
+}
+
+async function generateAndOpen(){
+
+    const prompt = buildPrompt();
+
+    await navigator.clipboard.writeText(prompt);
+
+window.open(
+    "https://copilot.microsoft.com",
+    "_blank"
+);
+
+alert(
+"KARL has prepared a curriculum-informed prompt.\n\nThe prompt has been copied to your clipboard.\n\nPaste into Microsoft Copilot using Ctrl+V."
+);
+
+}
+
+function loadTargetFromUrl(){
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+    const target =
+        params.get("target");
+
+    if(!target) return;
+
+    document.getElementById(
+        "currentTarget"
+    ).value = target;
+
+    document.getElementById(
+        "targetSearch"
+    ).value = target;
+
+}
+    
+initialisePage();
+
+</script>
+
+<script src="sidebar.js"></script>
+    
+</body>
+</html>

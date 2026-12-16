@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>New Sibs Maths Curriculum</title>
+
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    
+<style>
+
+:root{
+    --navy:#003B5C;
+    --blue:#0077B6;
+    --green:#5CB85C;
+    --purple:#7B5CB8;
+    --light:#F5F7FA;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, Arial, sans-serif;
+}
+
+body{
+    background:var(--light);
+}
+
+.sidebar{
+    width:260px;
+    background:#003B5C;
+    color:white;
+    position:fixed;
+    height:100%;
+    overflow-y:auto;
+    padding:20px;
+}
+
+.logo{
+    text-align:center;
+}
+
+.logo img{
+    width:120px;
+    margin-bottom:10px;
+}
+
+.sidebar h2{
+    text-align:center;
+}
+
+.sidebar p{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.sidebar a{
+    color:white;
+    text-decoration:none;
+    display:block;
+    padding:12px;
+    border-radius:8px;
+}
+
+.sidebar a:hover{
+    background:rgba(255,255,255,0.15);
+}
+
+.main{
+    margin-left:260px;
+    padding:30px;
+}
+
+header{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+h1{
+    color:var(--navy);
+    margin-bottom:10px;
+}
+
+.search-box{
+    width:100%;
+    padding:15px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+.section{
+    margin-top:30px;
+}
+
+.section h2{
+    color:var(--navy);
+    margin-bottom:15px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.08);
+}
+
+.pathway{
+    color:white;
+    font-weight:bold;
+    text-align:center;
+    font-size:20px;
+    padding:35px;
+}
+
+.belonging{
+    background:var(--green);
+}
+
+.achievement{
+    background:var(--blue);
+}
+
+.celebration{
+    background:var(--purple);
+}
+
+details{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:15px;
+}
+
+summary{
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    color:var(--navy);
+}
+
+.sub-link{
+    text-decoration:none;
+    color:#333;
+    display:block;
+    padding:6px;
+}
+
+.sub-link:hover{
+    color:var(--blue);
+}
+
+.cycle-table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+.cycle-table th{
+    background:var(--navy);
+    color:white;
+    padding:10px;
+}
+
+.cycle-table td{
+    border:1px solid #ddd;
+    padding:15px;
+    vertical-align:top;
+    background:white;
+    min-width:180px;
+}
+
+.subject-title{
+    color:var(--navy);
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.belonging-text{
+    color:var(--green);
+    font-weight:bold;
+}
+
+.achievement-text{
+    color:var(--blue);
+    font-weight:bold;
+}
+
+.celebration-text{
+    color:var(--purple);
+    font-weight:bold;
+}
+
+footer{
+    text-align:center;
+    margin-top:50px;
+    color:#666;
+}
+
+@media(max-width:1000px){
+
+.sidebar{
+    width:100%;
+    position:relative;
+    height:auto;
+}
+
+.main{
+    margin-left:0;
+}
+
+.cycle-table{
+    display:block;
+    overflow-x:auto;
+}
+
+}
+
+.cycle-item{
+
+padding:8px;
+margin-bottom:8px;
+background:#f7f7f7;
+border-radius:8px;
+
+}
+
+.cycle-item a{
+
+color:#003B5C;
+font-weight:bold;
+text-decoration:none;
+
+}
+
+.cycle-item a:hover{
+
+color:#0077B6;
+
+}
+
+.cycle-pathway-heading{
+
+display:inline-block;
+
+padding:6px 12px;
+
+border-radius:20px;
+
+font-size:12px;
+font-weight:bold;
+
+margin-bottom:8px;
+
+color:white;
+
+}
+
+.belonging-text{
+background:#5CB85C;
+color:white;
+}
+
+.achievement-text{
+background:#0077B6;
+color:white;
+}
+
+.celebration-text{
+background:#7B5CB8;
+color:white;
+}   
+
+.cycle-button{
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+min-height:100px;
+
+background:white;
+border-radius:15px;
+
+text-decoration:none;
+color:#003B5C;
+
+font-size:22px;
+font-weight:bold;
+
+box-shadow:0 2px 8px rgba(0,0,0,.08);
+
+transition:.3s;
+
+cursor:pointer;
+
+}
+
+.cycle-button:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 6px 16px rgba(0,0,0,.12);
+
+}
+
+.cycle-button.active{
+
+background:#003B5C;
+color:white;
+
+font-size:26px;
+font-weight:900;
+
+box-shadow:0 8px 20px rgba(0,0,0,.25);
+
+transform:scale(1.03);
+
+}
+
+.ehcp-card{
+
+display:block;
+
+text-decoration:none;
+
+color:#003B5C;
+
+padding:10px;
+
+}
+
+.ehcp-title{
+
+font-size:22px;
+font-weight:bold;
+
+margin-bottom:10px;
+
+}
+
+.card-subtitle{
+
+font-size:15px;
+
+line-height:1.5;
+
+color:#666;
+
+}
+    
+</style>
+
+<script>
+
+function goToSearch(){
+
+const search =
+document.getElementById('searchInput')
+.value
+.trim();
+
+if(search){
+
+window.location.href =
+'search.html?q=' +
+encodeURIComponent(search);
+
+}
+
+}
+
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="data.js"></script>
+    
+</head>
+
+<body>
+
+<div id="sidebar-container"></div>
+
+<div class="main">
+
+<header>
+
+<h1>New Siblands Mathematics Curriculum</h1>
+
+<p>
+A curriculum framework connecting progression,
+assessment, EHCP outcomes and teaching resources.
+</p>
+
+<form onsubmit="goToSearch(); return false;">
+
+<input
+id="searchInput"
+class="search-box"
+type="text"
+placeholder="Search targets, strands, vocabulary, learning areas, focus areas or EHCP targets...">
+
+</form>
+
+</header>
+
+<!-- PATHWAY -->
+
+<div class="section searchable">
+
+<h2>Browse by Pathway</h2>
+
+<details>
+
+<summary>🟢 Belonging</summary>
+
+<a class="sub-link"
+href="view.html?strand=Pre-Formal Mathematics">
+Pre-Formal Mathematics
+</a>
+
+<a class="sub-link"
+href="view.html?strand=Shape&pathway=Belonging">
+Shape (Stages 1-3)
+</a>
+
+<a class="sub-link"
+href="view.html?strand=Spatial Awareness&pathway=Belonging">
+Spatial Awareness (Stages 1-3)
+</a>
+
+<a class="sub-link"
+href="view.html?strand=Measures&pathway=Belonging">
+Measures (Stages 1-3)
+</a>
+
+<a class="sub-link"
+href="view.html?strand=Patterns%20%26%20Statistics&pathway=Belonging">
+Patterns & Statistics (Stages 1-3)
+</a>
+
+</details>
+
+<details>
+
+<summary>🔵 Achievement</summary>
+
+<a class="sub-link"
+href="view.html?strand=Comparison">
+Comparison
+</a>
+
+<a class="sub-link"
+href="view.html?strand=Counting">
+Counting
+</a>
+
+<a class="sub-link"
+href="view.html?strand=Cardinality">
+Cardinality
+</a>
+
+<a class="sub-link"
+href="view.html?strand=Composition">
+Composition
+</a>
+
+<a class="sub-link"
+href="view.html?strand=Shape&pathway=Achievement">
+Shape (Stages 4-7)
+</a>
+
+<a class="sub-link"
+href="view.html?strand=Spatial Awareness&pathway=Achievement">
+Spatial Awareness (Stages 4-7)
+</a>
+
+<a class="sub-link"
+href="view.html?strand=Measures&pathway=Achievement">
+Measures (Stages 4-7)
+</a>
+
+<a class="sub-link"
+href="view.html?strand=Patterns%20%26%20Statistics&pathway=Achievement">
+Patterns & Statistics (Stages 4-7)
+</a>
+
+</details>
+
+<details>
+
+<summary>🟣 Celebration</summary>
+
+<a class="sub-link"
+href="view.html?strand=Place Value">
+Place Value
+</a>
+
+<a class="sub-link"
+href="view.html?strand=Addition%20%26%20Subtraction">
+Addition & Subtraction
+</a>
+
+<a class="sub-link"
+href="view.html?strand=Multiplication%20%26%20Division">
+Multiplication & Division
+</a>
+
+<a class="sub-link"
+href="view.html?strand=Fractions">
+Fractions
+</a>
+
+<a class="sub-link"
+href="view.html?strand=Shape&pathway=Celebration">
+Shape (Stages 8+)
+</a>
+
+<a class="sub-link"
+href="view.html?strand=Spatial Awareness&pathway=Celebration">
+Spatial Awareness (Stages 8+)
+</a>
+
+<a class="sub-link"
+href="view.html?strand=Measures&pathway=Celebration">
+Measures (Stages 8+)
+</a>
+
+<a class="sub-link"
+href="view.html?strand=Patterns%20%26%20Statistics&pathway=Celebration">
+Patterns & Statistics (Stages 8+)
+</a>
+
+</details>
+
+</div>
+
+<!-- STRANDS -->
+
+<div class="section searchable">
+
+<h2>Browse by Strand</h2>
+
+<details>
+
+<summary>🔢 Number</summary>
+
+<a class="sub-link" href="view.html?strand=Pre-Formal%20Mathematics">
+Pre-Formal Mathematics
+</a>    
+    
+<a class="sub-link" href="view.html?strand=Comparison">
+Comparison
+</a>
+
+<a class="sub-link" href="view.html?strand=Counting">
+Counting
+</a>
+
+<a class="sub-link" href="view.html?strand=Cardinality">
+Cardinality
+</a>
+
+<a class="sub-link" href="view.html?strand=Composition">
+Composition
+</a>
+
+<a class="sub-link" href="view.html?strand=Place Value">
+Place Value
+</a>
+
+<a class="sub-link" href="view.html?strand=Addition%20%26%20Subtraction">
+Addition &amp; Subtraction
+</a>
+
+<a class="sub-link" href="view.html?strand=Multiplication%20%26%20Division">
+Multiplication &amp; Division
+</a>
+
+<a class="sub-link" href="view.html?strand=Fractions">
+Fractions
+</a>
+
+</details>
+    
+<details>
+
+<summary>📐 Shape, Space &amp; Measure</summary>
+
+<a class="sub-link" href="view.html?strand=Shape">
+Shape
+</a>
+
+<a class="sub-link" href="view.html?strand=Spatial Awareness">
+Spatial Awareness
+</a>
+
+<a class="sub-link" href="view.html?strand=Measures">
+Measures
+</a>
+
+<a class="sub-link" href="view.html?strand=Patterns%20%26%20Statistics">
+Patterns &amp; Statistics
+</a>
+
+</details>
+
+</div>
+
+<div class="section searchable">
+
+<h2>EHCP Target Finder</h2>
+
+<div class="card">
+
+<a href="ehcp-long.html"
+class="ehcp-card">
+
+<div class="ehcp-title">
+
+🧩 Browse by Long-Term EHCP Target
+
+</div>
+
+<div class="card-subtitle">
+
+Short-Term Target Finder
+
+</div>
+
+</a>
+
+</div>
+
+</div>
+
+<div class="section searchable">
+<h2>Resource Finder</h2>
+<div class="card">
+<a href="Resource-Finder.html"
+class="ehcp-card">
+<div class="ehcp-title">
+🔍 Resource Finder
+</div>
+<div class="card-subtitle">
+Find curriculum-linked resources, videos,
+activities and teaching ideas in seconds.
+</div>
+</a>
+</div>
+</div>
+    
+<div class="section searchable">
+
+<h2>KARL Bot</h2>
+
+<div class="card">
+
+<a href="teachingassistant.html"
+class="ehcp-card">
+
+<div class="ehcp-title">
+
+🤖 KARL bot Teaching Assistant
+
+</div>
+
+<div class="card-subtitle">
+
+Knowledge and Recommendations for Learning
+
+<br><br>
+
+Describe a learner's strengths, needs,
+current target and communication level.
+
+KARL can:
+
+• Suggest likely curriculum positions
+
+• Identify relevant EHCP targets
+
+• Recommend next steps
+
+• Generate a curriculum-aware Copilot prompt
+
+• Suggest activities and lesson ideas
+
+</div>
+
+</a>
+
+</div>
+
+</div>
+    
+<!-- CURRICULUM CYCLES -->
+
+<div class="section searchable">
+
+<h2>Browse by Curriculum Cycle</h2>
+
+<div class="grid">
+
+<a href="#"
+class="cycle-button"
+id="cycleBtn1"
+onclick="showCycle(1); return false;">
+Cycle 1
+</a>
+
+<a href="#"
+class="cycle-button"
+id="cycleBtn2"
+onclick="showCycle(2); return false;">
+Cycle 2
+</a>
+
+<a href="#"
+class="cycle-button"
+id="cycleBtn3"
+onclick="showCycle(3); return false;">
+Cycle 3
+</a>
+
+</div>
+
+<br>
+
+<div id="cycleContainer">
+
+</div>
+
+</div>
+</div>
+
+</div>
+
+</div>
+    
+<footer>
+
+<p>
+New Siblands School Mathematics Curriculum
+</p>
+
+</footer>
+
+</div>
+
+<script>
+
+function goToSearch(){
+
+    const search =
+    document.getElementById("searchInput")
+    .value
+    .trim();
+
+    if(search){
+
+        window.location.href =
+        "search.html?q=" +
+        encodeURIComponent(search);
+
+    }
+
+}
+
+</script>
+ 
+<script>
+
+const focusNames = {
+
+    "Size" : "Length & Height",
+
+    "Weight" : "Weight & Mass",
+
+    "Capacity" : "Capacity",
+
+    "Time" : "Time",
+
+    "Money" : "Money"
+
+};
+    
+let cycleData = [];
+
+async function buildCycles(){
+
+cycleData = await loadCurriculumCycle();
+
+showCycle(1);
+
+}
+    
+function showCycle(cycle){
+
+document
+.querySelectorAll('.cycle-button')
+.forEach(btn => {
+
+btn.classList.remove('active');
+
+});
+
+document
+.getElementById('cycleBtn' + cycle)
+.classList.add('active');
+    
+let html = `
+
+<table class="cycle-table">
+
+<tr>
+<th>Term 1</th>
+<th>Term 2</th>
+<th>Term 3</th>
+<th>Term 4</th>
+<th>Term 5</th>
+<th>Term 6</th>
+</tr>
+
+<tr>
+
+`;
+
+for(let term=1; term<=6; term++){
+
+let targets =
+cycleData.filter(item =>
+Number(item.Cycle) === cycle &&
+Number(item.Term) === term
+);
+
+let seen = new Set();
+
+targets = targets.filter(item => {
+
+let key =
+item.Pathway +
+item.Subject +
+item.Strand;
+
+if(seen.has(key)){
+return false;
+}
+
+seen.add(key);
+
+return true;
+
+});
+
+html += "<td>";
+
+if(term === 6){
+
+html += `
+
+<div class="cycle-item">
+
+<strong>🌍 Application & Problem Solving</strong>
+
+<br><br>
+
+<a href="application.html">
+
+Mathematics in the Real World
+
+</a>
+
+<br><br>
+
+Apply and consolidate learning through:
+
+<ul style="margin-top:10px;padding-left:20px;">
+
+<li>Shopping</li>
+<li>Cooking</li>
+<li>Class Café</li>
+<li>Enterprise Projects</li>
+<li>Gardening</li>
+<li>Travel Training</li>
+<li>Outdoor Learning</li>
+
+</ul>
+
+</div>
+
+`;
+
+html += "</td>";
+
+continue;
+
+}
+
+let pathways = ["Belonging","Achievement","Celebration"];
+
+pathways.forEach(pathway => {
+
+let pathwayTargets =
+targets.filter(x =>
+x.Pathway &&
+x.Pathway.toLowerCase()
+.includes(pathway.toLowerCase())
+);
+
+if(pathwayTargets.length > 0){
+
+let pathwayClass = '';
+
+if(pathway === 'Belonging'){
+    pathwayClass = 'belonging-text';
+}
+
+if(pathway === 'Achievement'){
+    pathwayClass = 'achievement-text';
+}
+
+if(pathway === 'Celebration'){
+    pathwayClass = 'celebration-text';
+}
+
+html += `
+<div class="cycle-pathway-heading ${pathwayClass}">
+${pathway}
+</div>
+`;
+
+pathwayTargets.forEach(item => {
+
+html += `
+
+<div class="cycle-item">
+
+<strong>${item.Subject}</strong>
+
+<br>
+
+${
+item['Focus area']
+?
+`
+<br>
+
+<strong>${item.Strand}</strong>
+
+<br>
+
+<a href="view.html?strand=${encodeURIComponent(item.Strand)}&focus=${encodeURIComponent(item['Focus area'])}">
+
+${focusNames[item['Focus area']] || item['Focus area']}
+
+</a>
+`
+:
+`
+<br>
+
+<a href="view.html?strand=${encodeURIComponent(item.Strand)}">
+
+${item.Strand}
+
+</a>
+`
+}
+
+</div>
+
+`;
+
+});
+
+}
+
+});
+
+html += "</td>";
+
+}
+
+html += `
+
+</tr>
+
+</table>
+
+`;
+
+document.getElementById("cycleContainer")
+.innerHTML = html;
+
+}
+
+buildCycles();
+
+</script>
+
+<script src="sidebar.js"></script>
+    
+</body>
+
+</html>

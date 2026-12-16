@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>EHCP Target Finder | New Sibs Maths</title>
+
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script src="data.js"></script>
+
+<style>
+
+:root{
+--navy:#003B5C;
+--blue:#0077B6;
+--green:#5CB85C;
+--purple:#7B5CB8;
+--light:#F5F7FA;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, Arial, sans-serif;
+}
+
+body{
+background:var(--light);
+}
+
+.sidebar{
+width:260px;
+background:#003B5C;
+color:white;
+position:fixed;
+height:100%;
+overflow-y:auto;
+padding:20px;
+}
+
+.logo{
+text-align:center;
+}
+
+.logo img{
+width:120px;
+margin-bottom:10px;
+}
+
+.sidebar h2{
+text-align:center;
+}
+
+.sidebar p{
+text-align:center;
+margin-bottom:30px;
+}
+
+.sidebar a{
+color:white;
+text-decoration:none;
+display:block;
+padding:12px;
+border-radius:8px;
+}
+
+.sidebar a:hover{
+background:rgba(255,255,255,0.15);
+}
+
+.main{
+margin-left:260px;
+padding:30px;
+}
+
+.back{
+display:inline-block;
+padding:10px 15px;
+background:#003B5C;
+color:white;
+text-decoration:none;
+border-radius:8px;
+margin-bottom:20px;
+}
+
+.page-card{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 2px 8px rgba(0,0,0,.08);
+margin-bottom:20px;
+}
+
+.filter-group{
+margin-bottom:20px;
+}
+
+.filter-group h3{
+margin-bottom:10px;
+color:#003B5C;
+}
+
+.checkbox-grid{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+}
+
+.search-box{
+width:100%;
+padding:15px;
+border:2px solid #ddd;
+border-radius:10px;
+margin-top:10px;
+}
+
+.result-card{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-bottom:15px;
+box-shadow:0 2px 6px rgba(0,0,0,.08);
+}
+
+.stage-range{
+font-weight:bold;
+color:#003B5C;
+margin-bottom:10px;
+}
+
+.stage-heading{
+    background:#003B5C;
+    color:white;
+    padding:10px 15px;
+    border-radius:10px;
+    margin:25px 0 15px 0;
+    font-weight:bold;
+    font-size:1.1rem;
+}
+
+#filterPanel{
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:15px;
+    background:#fafafa;
+}
+
+#filterPanel summary{
+    list-style:none;
+}
+
+#filterPanel summary::-webkit-details-marker{
+    display:none;
+}
+
+#filterPanel[open] summary{
+    margin-bottom:20px;
+}
+    
+</style>
+
+</head>
+
+<body>
+
+<div id="sidebar-container"></div>
+
+<div class="main">
+
+<a href="index.html" class="back">
+← Back to Homepage
+</a>
+
+<h1>EHCP Target Finder</h1>
+
+<div class="page-card">
+
+    <details id="filterPanel">
+
+        <summary style="
+            cursor:pointer;
+            font-size:1.1rem;
+            font-weight:bold;
+            color:#003B5C;
+            margin-bottom:15px;
+        ">
+            🔍 Filter (click to expand)
+        </summary>
+
+        <div class="filter-group">
+
+            <h3>Subject</h3>
+
+            <div class="checkbox-grid">
+
+                <label>
+                    <input type="checkbox"
+                    class="subjectFilter"
+                    value="Number">
+                    Number
+                </label>
+
+                <label>
+                    <input type="checkbox"
+                    class="subjectFilter"
+                    value="SSM">
+                    Shape, Space & Measure
+                </label>
+
+            </div>
+
+        </div>
+
+        <div class="filter-group">
+
+            <h3>Pathway</h3>
+
+            <div class="checkbox-grid">
+
+                <label>
+                    <input type="checkbox"
+                    class="pathwayFilter"
+                    value="Belonging">
+                    Belonging
+                </label>
+
+                <label>
+                    <input type="checkbox"
+                    class="pathwayFilter"
+                    value="Achievement">
+                    Achievement
+                </label>
+
+                <label>
+                    <input type="checkbox"
+                    class="pathwayFilter"
+                    value="Celebration">
+                    Celebration
+                </label>
+
+            </div>
+
+        </div>
+
+        <div class="filter-group">
+
+            <h3>Stage</h3>
+
+            <div class="checkbox-grid">
+
+                <label><input type="checkbox" class="stageFilter" value="1"> 1</label>
+                <label><input type="checkbox" class="stageFilter" value="2"> 2</label>
+                <label><input type="checkbox" class="stageFilter" value="3"> 3</label>
+                <label><input type="checkbox" class="stageFilter" value="4"> 4</label>
+                <label><input type="checkbox" class="stageFilter" value="5"> 5</label>
+                <label><input type="checkbox" class="stageFilter" value="6"> 6</label>
+                <label><input type="checkbox" class="stageFilter" value="7"> 7</label>
+                <label><input type="checkbox" class="stageFilter" value="8"> 8</label>
+                <label><input type="checkbox" class="stageFilter" value="9"> 9</label>
+                <label><input type="checkbox" class="stageFilter" value="10"> 10</label>
+
+            </div>
+
+        </div>
+
+        <div class="filter-group">
+
+            <h3>Strand</h3>
+
+            <div
+                id="strandFilters"
+                class="checkbox-grid">
+
+                Loading strands...
+
+            </div>
+
+        </div>
+
+    </details>
+
+    <div class="filter-group">
+
+        <h3>Search</h3>
+
+        <input
+            type="text"
+            id="searchBox"
+            class="search-box"
+            placeholder="Search EHCP targets...">
+
+    </div>
+    
+</div>
+
+<div id="results"></div>
+    
+</div>
+
+<script>
+
+let allData = [];
+
+window.allTargets = [];
+
+let ehcpTargetData = [];
+
+async function loadEHCPTargets(){
+
+    return new Promise((resolve,reject)=>{
+
+        Papa.parse(
+            "https://docs.google.com/spreadsheets/d/e/2PACX-1vR-dHEPHDYjcWHpUUxqPVCmTrMsXUKggJYdwFzedt9MVs_VD8UIzwhObXczA-uoauVqe1GTIaq-_lpc/pub?output=csv",
+            {
+                download:true,
+                header:true,
+                complete:(results)=>{
+
+                    resolve(results.data);
+
+                },
+                error:reject
+
+            }
+        );
+
+    });
+
+}
+
+async function initialise(){
+
+allData = await loadCurriculum();
+
+ehcpTargetData =
+await loadEHCPTargets();
+    
+    buildStrandFilters();
+
+    buildResults();
+
+    document.addEventListener(
+        'change',
+        applyFilters
+    );
+
+    document
+        .getElementById('searchBox')
+        .addEventListener(
+            'input',
+            applyFilters
+        );
+}
+
+function buildStrandFilters(){
+
+    let strands = [
+
+    ...new Set(
+
+        allData.flatMap(row => {
+
+            const primary =
+                row.Strand
+                ? row.Strand
+                    .split('|')
+                    .map(x => x.trim())
+                : [];
+
+            const secondary =
+                row['Secondary Strands']
+                ? row['Secondary Strands']
+                    .split('|')
+                    .map(x => x.trim())
+                : [];
+
+            return [
+                ...primary,
+                ...secondary
+            ];
+
+        })
+
+    )
+
+]
+.filter(Boolean)
+.sort();
+
+    let html = '';
+   
+    strands.forEach(strand => {
+
+        html += `
+        <label>
+            <input
+                type="checkbox"
+                class="strandFilter"
+                value="${strand}">
+            ${strand}
+        </label>
+        `;
+
+    });
+
+    document.getElementById(
+        'strandFilters'
+    ).innerHTML = html;
+
+}
+
+function buildResults(){
+
+    let targetMap = {};
+
+    allData.forEach(row => {
+
+        const targetField =
+            row['Long term EHCP Target'];
+
+        if(!targetField) return;
+
+        targetField
+            .split('|')
+            .map(x => x.trim())
+            .filter(Boolean)
+            .forEach(target => {
+
+                if(!targetMap[target]){
+
+                    targetMap[target] = [];
+
+                }
+
+                targetMap[target].push(row);
+
+            });
+
+    });
+
+const ehcpLookup = {};
+
+ehcpTargetData.forEach(row => {
+
+    const target =
+    (row['EHCP Target'] || '')
+    .trim();
+
+    if(target){
+
+        ehcpLookup[target] = row;
+
+    }
+
+});
+    
+    window.allTargets =
+    Object.entries(targetMap)
+   .map(([target, rows]) => {
+
+    const levels =
+        rows
+            .map(r =>
+                Number(r.Level)
+            )
+            .filter(x =>
+                !isNaN(x)
+            );
+
+    const targetInfo =
+        ehcpLookup[target] || {};
+
+    return {
+
+            target,
+
+            rows,
+
+            minStage:
+                Math.min(
+                    ...levels
+                ),
+
+            maxStage:
+                Math.max(
+                    ...levels
+                ),
+
+            subject:
+                targetInfo.Subject ||
+                rows[0].Subject ||
+                '',
+
+            pathway:
+                rows[0].Pathway || '',
+
+            primaryStrand:
+                targetInfo['Home Strand'] || '',
+
+            secondaryStrands:
+
+                [...new Set(
+
+                    rows.flatMap(r =>
+
+                        (
+                            r['Secondary Strands']
+                            || ''
+                        )
+                        .split('|')
+                        .map(x =>
+                            x.trim()
+                        )
+
+                    )
+
+                )]
+                .filter(Boolean),
+
+            learningAreas:
+
+targetInfo['Learning Area']
+
+?
+
+[targetInfo['Learning Area']]
+
+:
+
+[],
+
+            ehcpAreas:
+
+                [...new Set(
+
+                    rows.flatMap(r =>
+
+                        (
+                            r['Linked EHCP Areas']
+                            || ''
+                        )
+                        .split('|')
+                        .map(x =>
+                            x.trim()
+                        )
+
+                    )
+
+                )]
+                .filter(Boolean)
+
+        };
+
+    })
+    .sort((a,b)=>{
+
+        if(
+            a.minStage !==
+            b.minStage
+        ){
+
+            return (
+                a.minStage -
+                b.minStage
+            );
+
+        }
+
+        if(
+            a.maxStage !==
+            b.maxStage
+        ){
+
+            return (
+                a.maxStage -
+                b.maxStage
+            );
+
+        }
+
+        return a.primaryStrand
+            .localeCompare(
+                b.primaryStrand
+            );
+
+    });
+   
+    renderTargets();
+
+}
+
+function renderTargets(){
+
+    const selectedSubjects =
+
+        [...document.querySelectorAll(
+            '.subjectFilter:checked'
+        )]
+        .map(x => x.value);
+
+    const selectedPathways =
+
+        [...document.querySelectorAll(
+            '.pathwayFilter:checked'
+        )]
+        .map(x => x.value);
+
+    const selectedStages =
+
+        [...document.querySelectorAll(
+            '.stageFilter:checked'
+        )]
+        .map(x =>
+            Number(x.value)
+        );
+
+    const selectedStrands =
+
+        [...document.querySelectorAll(
+            '.strandFilter:checked'
+        )]
+        .map(x => x.value);
+
+    const search =
+
+        document
+        .getElementById(
+            'searchBox'
+        )
+        .value
+        .toLowerCase()
+        .trim();
+
+    let html = '';
+    let currentRange = '';
+
+    window.allTargets
+
+    .filter(item => {
+
+        if(
+            selectedSubjects.length &&
+            !selectedSubjects.includes(
+                item.subject
+            )
+        ){
+
+            return false;
+
+        }
+
+        if(
+            selectedPathways.length &&
+            !selectedPathways.includes(
+                item.pathway
+            )
+        ){
+
+            return false;
+
+        }
+
+        if(
+            selectedStages.length
+        ){
+
+            const matchStage =
+
+                selectedStages.some(
+                    stage =>
+
+                        stage >=
+                        item.minStage &&
+
+                        stage <=
+                        item.maxStage
+                );
+
+            if(!matchStage)
+                return false;
+        }
+
+        if(
+            selectedStrands.length
+        ){
+
+            const allStrands = [
+
+                item.primaryStrand,
+
+                ...item.secondaryStrands
+
+            ];
+
+            const matchStrand =
+
+                selectedStrands.some(
+                    strand =>
+                    allStrands.includes(
+                        strand
+                    )
+                );
+
+            if(!matchStrand)
+                return false;
+
+        }
+
+        if(search){
+
+            const searchText = [
+
+                item.target,
+
+                item.primaryStrand,
+
+                ...item.secondaryStrands,
+
+                ...item.rows.map(
+                    r =>
+                    r.Target || ''
+                ),
+
+                ...item.rows.map(
+                    r =>
+                    r.Breakdown || ''
+                )
+
+            ]
+            .join(' ')
+            .toLowerCase();
+
+            if(
+                !searchText.includes(
+                    search
+                )
+            ){
+
+                return false;
+
+            }
+
+        }
+
+        return true;
+
+    })
+
+.forEach(item => {
+
+    const range =
+
+        item.minStage === item.maxStage
+        ?
+        `Stage ${item.minStage}`
+        :
+        `Stage ${item.minStage}-${item.maxStage}`;
+
+    if(range !== currentRange){
+
+        html += `
+        <div class="stage-heading">
+            ${range}
+        </div>
+        `;
+
+        currentRange = range;
+
+    }
+
+        html += `
+
+        <div class="result-card">
+
+            <details>
+
+                <summary>
+
+                    <strong>
+                    ${item.target}
+                    </strong>
+
+                </summary>
+
+                <p>
+
+                    <strong>
+                    Stage Range:
+                    </strong>
+
+                    ${range}
+
+                </p>
+
+                <p>
+
+                    <p>
+    <strong>Primary Strand:</strong>
+    ${item.primaryStrand}
+</p>
+
+${item.learningAreas.length ? `
+<p>
+    <strong>Learning Area:</strong>
+    ${item.learningAreas.join(', ')}
+</p>
+` : ''}
+
+${item.secondaryStrands.length ? `
+<p>
+    <strong>Additional Strands:</strong>
+    ${item.secondaryStrands.join(', ')}
+</p>
+` : ''}
+
+                ${
+                    item.ehcpAreas.length
+                    ?
+                    `
+                    <p>
+
+                        <strong>
+                        Linked EHCP Areas:
+                        </strong>
+
+                        ${item.ehcpAreas.join(', ')}
+
+                    </p>
+                    `
+                    : ''
+                }
+
+                <hr style="margin:15px 0;">
+
+                <h4>
+                Associated Curriculum Statements
+                </h4>
+
+        `;
+
+        item.rows
+
+        .sort((a,b)=>
+
+            Number(a.Level)
+            -
+            Number(b.Level)
+
+        )
+
+      .forEach(row => {
+
+    html += `
+
+    <details
+        style="
+            margin-top:12px;
+            border:1px solid #ddd;
+            border-radius:8px;
+            padding:10px;
+        ">
+
+        <summary
+            style="
+                cursor:pointer;
+                font-weight:bold;
+            ">
+
+            Stage ${row.Level}
+            -
+            ${row.Target || ''}
+
+        </summary>
+
+       <div style="margin-top:12px;">
+
+${row.Subject ? `
+<p>
+<strong>📚 Subject:</strong>
+<br>
+${row.Subject}
+</p>
+` : ''}
+
+${row.Pathway ? `
+<p>
+<strong>🏞 Pathway:</strong>
+<br>
+${row.Pathway}
+</p>
+` : ''}
+
+${row.Strand ? `
+<p>
+<strong>🎯 Strand:</strong>
+<br>
+${row.Strand}
+</p>
+` : ''}
+
+${row['Learning Area'] ? `
+<p>
+<strong>🧩 Learning Area:</strong>
+<br>
+${row['Learning Area']}
+</p>
+` : ''}
+
+${row.Breakdown ? `
+<p>
+<strong>🪜 Smaller Steps:</strong>
+<br>
+${row.Breakdown}
+</p>
+` : ''}
+
+${row.Emerging || row.Developing || row.Secure ? `
+<p>
+<strong>✔️ Assessment Guidance</strong>
+</p>
+
+${row.Emerging ? `
+<p>
+<strong>🟢 Emerging</strong>
+<br>
+${row.Emerging}
+</p>
+` : ''}
+
+${row.Developing ? `
+<p>
+<strong>🟡 Developing</strong>
+<br>
+${row.Developing}
+</p>
+` : ''}
+
+${row.Secure ? `
+<p>
+<strong>🔵 Secure</strong>
+<br>
+${row.Secure}
+</p>
+` : ''}
+` : ''}
+
+${row.Activities ? `
+<p>
+<strong>🎲 Suggested Activities</strong>
+</p>
+
+<ul>
+${row.Activities
+.split('|')
+.map(activity => `<li>${activity.trim()}</li>`)
+.join('')}
+</ul>
+` : ''}
+
+${row.Vocab ? `
+<p>
+<strong>🗣 Vocabulary</strong>
+<br>
+${row.Vocab.split('|').join(', ')}
+</p>
+` : ''}
+
+${row.Resources ? `
+<p>
+<strong>📚 Resources</strong>
+<br>
+${row.Resources}
+</p>
+` : ''}
+
+${row['White Rose'] ? `
+<p>
+<a
+href="${row['White Rose']}"
+target="_blank">
+📖 White Rose Resource
+</a>
+</p>
+` : ''}
+
+${row.Misconceptions ? `
+<p>
+<strong>⚠️ Common Misconceptions</strong>
+<br>
+${row.Misconceptions}
+</p>
+` : ''}
+
+${row['Linked EHCP Areas'] ? `
+<p>
+<strong>🔗 Linked EHCP Areas</strong>
+<br>
+${row['Linked EHCP Areas']}
+</p>
+` : ''}
+
+${row['Next Steps within level'] ? `
+<p>
+<strong>🚀 Next Steps Within Stage</strong>
+<br>
+${row['Next Steps within level']}
+</p>
+` : ''}
+
+</div>
+    </details>
+
+    `;
+
+});
+        html += `
+
+            </details>
+
+        </div>
+
+        `;
+
+    });
+
+    document
+        .getElementById(
+            'results'
+        )
+        .innerHTML = html;
+
+}
+
+function applyFilters(){
+
+    renderTargets();
+
+}
+
+initialise();
+
+</script>
+
+<script src="sidebar.js"></script>
+    
+</body>
+
+</html>
