@@ -1,47 +1,14 @@
-const SHEET_URL =
-'https://docs.google.com/spreadsheets/d/e/2PACX-1vR9CBBghY1D02UeyAvxSoskHBLFQyuBDD7Z39c0KOyZPfbcCAKvsEsTxTnCEUporwPAuC9mh4q-BIW8/pub?output=csv';
-
-async function loadCurriculum() {
-
-    const response = await fetch(SHEET_URL);
-    const csvText = await response.text();
-
-    return Papa.parse(csvText, {
-        header: true,
-        skipEmptyLines: true
-    }).data;
-
-}
-
-const STRAND_INFO_URL =
-'https://docs.google.com/spreadsheets/d/e/2PACX-1vSZaBz3BGVGvnFmWa-VUvtdf_6fI3cKpVyg_EqCUY8haFmZwl8syHSRMlHQyZ0i-mQ8fdTBav0Qf52p/pub?output=csv';
-
-async function loadStrandInfo(){
-
-    const response = await fetch(STRAND_INFO_URL);
-    const csvText = await response.text();
-
-    return Papa.parse(csvText,{
-        header:true,
-        skipEmptyLines:true
-    }).data;
-
-}
-
-const CURRICULUM_CYCLE_URL =
-'https://docs.google.com/spreadsheets/d/e/2PACX-1vQCzR8dnbuegG8eX8rgndIfmfcVKOF-6kex3g0_1OakS-PwSWQzfSPdB-8T35kMROE0X-VMIv0JhHPQ/pub?output=csv';
-
-async function loadCurriculumCycle(){
-
-    const response =
-    await fetch(CURRICULUM_CYCLE_URL);
-
-    const csvText =
-    await response.text();
-
-    return Papa.parse(csvText,{
-        header:true,
-        skipEmptyLines:true
-    }).data;
-
+const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSaVHCe5TdiHSPv0mGUsRScIUydF8J2oFOFm0bQFBXPe2CwOyEjMoAsD_8mxrd-itmdbM75S3KUMmi0/pub?gid=563816500&single=true&output=csv";
+async function loadCurriculum(){
+  const sources=[SHEET_URL,'ict-curriculum.csv'];
+  for(const url of sources){try{
+    const response=await fetch(url,{cache:'no-store'});
+    if(!response.ok)throw Error('HTTP '+response.status);
+    const text=await response.text();
+    const parsed=Papa.parse(text.replace(/^\uFEFF/,''),{header:true,skipEmptyLines:true});
+    const data=parsed.data.filter(x=>x['Target ID']&&x['Assessment Statement']);
+    if(!data.length)throw Error('No ICT target records found');
+    return data;
+  }catch(error){console.warn('Curriculum source unavailable',url,error);}}
+  throw Error('Neither the published Google Sheet nor the local CSV could be loaded.');
 }
